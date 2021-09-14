@@ -14,6 +14,8 @@ import { reportPeriod } from './reducers/reportPeriod'
 import { resource } from './reducers/resource'
 import { standardReport } from './reducers/standardReport'
 import { standardReportTables } from './reducers/standardReportTables'
+import { dataSetNoOfSignatuesReport } from './reducers/dataSetNoOfSignatuesReport'
+
 
 export default combineReducers({
     router: connectRouter(history),
@@ -30,4 +32,5 @@ export default combineReducers({
     pagination,
     orgUnitDistReport,
     resource,
+    dataSetNoOfSignatuesReport,
 })

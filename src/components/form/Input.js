@@ -7,6 +7,7 @@ import { formInput, formInputMeta } from '../../utils/react/propTypes'
 import { ErrorText } from './buildingBlocks/ErrorText'
 import { HelpText } from './buildingBlocks/HelpText'
 import { inputWrapper } from './styles'
+import { HelpText } from './buildingBlocks/HelpText'
 
 export const Input = props => (
     <React.Fragment>

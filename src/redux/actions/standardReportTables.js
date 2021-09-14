@@ -1,3 +1,4 @@
+import debounce from 'lodash.debounce'
 import i18n from '@dhis2/d2-i18n'
 import debounce from 'lodash.debounce'
 import { DEBOUNCE_DELAY } from '../../config/search.config'
