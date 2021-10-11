@@ -15,13 +15,13 @@ import { ReportTableSearchInput } from '../../../components/form/ReportTableSear
 import { Select } from '../../../components/form/Select'
 import { reportParameterOptions } from '../../../config/standardReport'
 import { RELATIVE_PERIODS } from '../../../utils/periods/relativePeriods'
+import { DesignFileDownloadButton } from './DesignFileDownloadButton'
+import { validateNewReport, validateReportUpdate } from './validate'
 import {
     cacheStrategies,
     reportTypeOptions,
     reportTypes,
 } from '../standard.report.conf'
-import { DesignFileDownloadButton } from './DesignFileDownloadButton'
-import { validateNewReport, validateReportUpdate } from './validate'
 
 const ReportForm = props => (
     <Form
