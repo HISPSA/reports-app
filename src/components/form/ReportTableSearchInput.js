@@ -1,14 +1,3 @@
-<<<<<<< HEAD
-import i18n from '@dhis2/d2-i18n'
-import CircularProgress from '@material-ui/core/CircularProgress'
-import red from '@material-ui/core/colors/red'
-import MenuItem from '@material-ui/core/MenuItem'
-import Paper from '@material-ui/core/Paper'
-import Popper from '@material-ui/core/Popper'
-import PropTypes from 'prop-types'
-import React, { useState, useRef } from 'react'
-import { connect } from 'react-redux'
-=======
 import PropTypes from 'prop-types'
 import { connect } from 'react-redux'
 import React, { useState, useRef } from 'react'
@@ -20,17 +9,11 @@ import CircularProgress from '@material-ui/core/CircularProgress'
 import red from '@material-ui/core/colors/red'
 import { Input } from './Input'
 import { formInput, formInputMeta } from '../../utils/react/propTypes'
->>>>>>> f06d1948449b9057adda7d83399bdc2b778ac2a0
 import {
     loadFilteredStandardReportTables,
     clearSearch,
     MIN_CHAR_LENGTH,
 } from '../../redux/actions/standardReportTables'
-<<<<<<< HEAD
-import { formInput, formInputMeta } from '../../utils/react/propTypes'
-import { Input } from './Input'
-=======
->>>>>>> f06d1948449b9057adda7d83399bdc2b778ac2a0
 
 const centeredStyle = {
     display: 'flex',

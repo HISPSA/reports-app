@@ -6,11 +6,8 @@ import React from 'react'
 import { DataSetDimensions } from '../../components/DataSetDimensions'
 import DataSets from '../../components/DatasetsDropdown'
 import OrgUnitsTreeWithExtraOptions from '../../components/OrgUnitsTreeWithExtraOptions'
-<<<<<<< HEAD
 import PeriodPickerComponent from '../../components/PeriodPickerWithPeriodType'
-=======
 import NoOfSignatures from '../../components/NoOfSignaturesDropdown'
->>>>>>> f06d1948449b9057adda7d83399bdc2b778ac2a0
 
 const Form = props => (
     <div id="data-set-report-form">
