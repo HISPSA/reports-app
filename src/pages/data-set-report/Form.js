@@ -2,10 +2,11 @@ import i18n from '@dhis2/d2-i18n'
 import { CheckBox, Button } from '@dhis2/d2-ui-core'
 import PropTypes from 'prop-types'
 import React from 'react'
-import { DataSetDimensions } from '../../components/DataSetDimensions.js'
-import DataSets from '../../components/DatasetsDropdown.js'
-import { OrgUnitsTreeWithExtraOptions } from '../../components/OrgUnitsTreeWithExtraOptions.js'
-import PeriodPickerComponent from '../../components/PeriodPickerWithPeriodType.js'
+import { DataSetDimensions } from '../../components/DataSetDimensions'
+import DataSets from '../../components/DatasetsDropdown'
+import OrgUnitsTreeWithExtraOptions from '../../components/OrgUnitsTreeWithExtraOptions'
+import PeriodPickerComponent from '../../components/PeriodPickerWithPeriodType'
+import NoOfSignatures from '../../components/NoOfSignaturesDropdown'
 
 const Form = (props) => (
     <div id="data-set-report-form">
@@ -29,6 +30,9 @@ const Form = (props) => (
                     value={props.selectedUnitOnly}
                     label={i18n.t('Use data for selected unit only')}
                 />
+                <div id="no-of-signatures-selection">
+                    <NoOfSignatures onChange={props.onNoOfSignaturesChange} />
+                </div>
             </div>
         </div>
         <div id="main-action-button">
@@ -58,6 +62,7 @@ Form.propTypes = {
     onDataSetChange: PropTypes.func.isRequired,
     onGetReportClick: PropTypes.func.isRequired,
     onSelectedUnitOnlyChange: PropTypes.func.isRequired,
+    onNoOfSignaturesChange: PropTypes.func.isRequired,
 }
 
 export default Form

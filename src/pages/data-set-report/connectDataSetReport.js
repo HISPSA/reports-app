@@ -4,11 +4,15 @@ import {
     selectDataSet,
     toggleSelectedUnitOnly,
     shareDataSetReportComment,
-} from '../../redux/actions/dataSetReport.js'
-import { setReportComment } from '../../redux/actions/reportData.js'
-import { getIsActionEnabled } from '../../redux/selectors/dataSetReport/getIsActionEnabled.js'
-import getTransformedTableData from '../../redux/selectors/dataSetReport/getTransformedTableData.js'
-import { isHtmlReport } from '../../utils/dataSetReport/isHtmlReport.js'
+} from '../../redux/actions/dataSetReport'
+import { setReportComment } from '../../redux/actions/reportData'
+import { getIsActionEnabled } from '../../redux/selectors/dataSetReport/getIsActionEnabled'
+import getTransformedTableData from '../../redux/selectors/dataSetReport/getTransformedTableData'
+import { isHtmlReport } from '../../utils/dataSetReport/isHtmlReport'
+import {
+    loadNoOfSignatures,
+    selectNoOfSignatures,
+} from '../../redux/actions/dataSetNoOfSignatuesReport'
 
 const mapStateToProps = (state) => ({
     isHtmlReport: isHtmlReport(state.reportData.content),
@@ -27,7 +31,13 @@ const mapDispatchToProps = (dispatch) => ({
         dispatch(toggleSelectedUnitOnly(selectedUnitOnly)),
     shareDataSetReportComment: (comment) =>
         dispatch(shareDataSetReportComment(comment)),
+<<<<<<< HEAD
     setDataSetReportComment: (comment) => dispatch(setReportComment(comment)),
+=======
+    setDataSetReportComment: comment => dispatch(setReportComment(comment)),
+    loadNoOfSignatures: () => dispatch(loadNoOfSignatures()),
+    selectNoOfSignatures: e => dispatch(selectNoOfSignatures(e.target.value)),
+>>>>>>> ba3b21d33f4bc4d167eebe42801c3b70ae6783e9
 })
 
 export const connectDataSetReport = connect(mapStateToProps, mapDispatchToProps)
