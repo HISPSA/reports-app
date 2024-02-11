@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2022-10-17T04:19:08.948Z\n"
-"PO-Revision-Date: 2022-10-17T04:19:08.948Z\n"
+"POT-Creation-Date: 2022-10-27T19:01:48.279Z\n"
+"PO-Revision-Date: 2022-10-27T19:01:48.279Z\n"
 
 msgid "Updating Organisation Units Tree..."
 msgstr "Updating Organisation Units Tree..."
@@ -43,6 +43,12 @@ msgstr "Group Set"
 
 msgid "Select Group Set"
 msgstr "Select Group Set"
+
+msgid "Select Number Of Signature"
+msgstr "Select Number Of Signature"
+
+msgid "Number of signatures"
+msgstr "Number of signatures"
 
 msgid "Show more options"
 msgstr "Show more options"
