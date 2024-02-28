@@ -84,7 +84,7 @@ class HtmlReport extends Component {
                 width="100%"
                 height={this.state.height}
                 seamless={true}
-                sandbox="allow-same-origin allow-scripts allow-modals allow-downloads"
+                sandbox="allow-same-origin allow-scripts allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-top-navigation"
                 onLoad={this.onIframeLoad}
             >
                 <style jsx>{`

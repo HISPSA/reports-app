@@ -12,6 +12,8 @@ import { pagination } from './reducers/pagination.js'
 import { reportData } from './reducers/reportData.js'
 import { reportPeriod } from './reducers/reportPeriod.js'
 import { resource } from './reducers/resource.js'
+import { dataSetNoOfSignatuesReport } from './reducers/dataSetNoOfSignatuesReport'
+
 import { standardReport } from './reducers/standardReport.js'
 import { standardReportTables } from './reducers/standardReportTables.js'
 
@@ -30,4 +32,5 @@ export default combineReducers({
     pagination,
     orgUnitDistReport,
     resource,
+    dataSetNoOfSignatuesReport,
 })
