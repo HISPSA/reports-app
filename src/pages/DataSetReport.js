@@ -27,6 +27,7 @@ const DataSetReport = (props) => (
                     onSelectedUnitOnlyChange={props.toggleSelectedUnitOnly}
                     onGetReportClick={props.loadReportData}
                     isGetReportDisabled={!props.isActionEnabled}
+                    onNoOfSignaturesChange={props.selectNoOfSignatures}
                 />
             </div>
         </Paper>
@@ -57,6 +58,7 @@ DataSetReport.propTypes = {
     setDataSetReportComment: PropTypes.func.isRequired,
     shareDataSetReportComment: PropTypes.func.isRequired,
     toggleSelectedUnitOnly: PropTypes.func.isRequired,
+    selectNoOfSignatures: PropTypes.func.isRequired,
 }
 
 const ConnectedDataSetReport = connectDataSetReport(DataSetReport)
