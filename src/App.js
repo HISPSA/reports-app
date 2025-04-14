@@ -7,12 +7,15 @@ import AppRouter from './components/AppRouter.js'
 import { Loader } from './components/feedback/Loader.js'
 import { sectionOrder, sections } from './config/sections.config.js'
 import { loadDataSetOptions } from './redux/actions/dataSet.js'
+import { loadNoOfSignatures } from './redux/actions/dataSetNoOfSignatuesReport'
 import { loadOrganisationUnits } from './redux/actions/organisationUnits.js'
 import { loadPeriodTypes } from './redux/actions/reportPeriod.js'
 import {
     getCurrentSection,
     getShowSidebar,
 } from './redux/selectors/sidebar/index.js'
+
+
 
 // is not "marked" as required but it's used by Sidebar
 const nonOnChangeSection = () => null
@@ -35,6 +38,7 @@ class App extends PureComponent {
         this.props.loadOrganisationUnits()
         this.props.loadPeriodTypes()
         this.props.loadDataSetOptions()
+        this.props.loadNoOfSignatures()
     }
 
     render() {
@@ -132,6 +136,7 @@ App.propTypes = {
     loadOrganisationUnits: PropTypes.func.isRequired,
     loadPeriodTypes: PropTypes.func.isRequired,
     showSidebar: PropTypes.bool.isRequired,
+    loadNoOfSignatures: PropTypes.func.isRequired,
 }
 
 App.childContextTypes = {
@@ -147,4 +152,5 @@ export default connect(mapStateToProps, {
     loadOrganisationUnits,
     loadPeriodTypes,
     loadDataSetOptions,
+    loadNoOfSignatures,
 })(App)

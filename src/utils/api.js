@@ -132,14 +132,18 @@ export const getDataSetReport = (options) => {
         pe: options.period,
         ou: options.orgUnit,
         selectedUnitOnly: options.selectedUnitOnly,
+        noOfSignatures: options.noOfSignatures,
         filter: mapCollectionToDimensionQueryString(
             options.dataSetDimensions,
             options.orgUnitGroupsOptions
         ),
     }
+    /*
     const requestOptions = isCustomFormType(options.dataSet.formType)
         ? { headers: { Accept: 'text/html' } }
         : {}
+    */
+    const requestOptions = {} 
     const fileUrls = getDataSetReportFileUrls(endPoint, options)
 
     return api
