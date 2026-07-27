@@ -44,6 +44,12 @@ msgstr "Group Set"
 msgid "Select Group Set"
 msgstr "Select Group Set"
 
+msgid "Select Number Of Signature"
+msgstr "Select Number Of Signature"
+
+msgid "Number of signatures"
+msgstr "Number of signatures"
+
 msgid "Show more options"
 msgstr "Show more options"
 
