@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2025-09-24T07:43:05.475Z\n"
-"PO-Revision-Date: 2025-09-24T07:43:05.475Z\n"
+"POT-Creation-Date: 2026-07-27T08:11:40.897Z\n"
+"PO-Revision-Date: 2026-07-27T08:11:40.897Z\n"
 
 msgid "Updating Organisation Units Tree..."
 msgstr "Updating Organisation Units Tree..."
@@ -25,6 +25,18 @@ msgstr "Select Data Set"
 
 msgid "Data set"
 msgstr "Data set"
+
+msgid "Select file"
+msgstr "Select file"
+
+msgid "No file chosen"
+msgstr "No file chosen"
+
+msgid "No matches found"
+msgstr "No matches found"
+
+msgid "Type to search a report table"
+msgstr "Type to search a report table"
 
 msgid "Group Set"
 msgstr "Group Set"
@@ -58,18 +70,6 @@ msgstr "Share"
 
 msgid "Write a comment, question or interpretation of this report"
 msgstr "Write a comment, question or interpretation of this report"
-
-msgid "Select file"
-msgstr "Select file"
-
-msgid "No file chosen"
-msgstr "No file chosen"
-
-msgid "No matches found"
-msgstr "No matches found"
-
-msgid "Type to search a report table"
-msgstr "Type to search a report table"
 
 msgid "Standard Report"
 msgstr "Standard Report"
@@ -136,9 +136,6 @@ msgstr "Reporting Period"
 msgid "Organisation Unit"
 msgstr "Organisation Unit"
 
-msgid "CONFIRM"
-msgstr "CONFIRM"
-
 msgid "Report period"
 msgstr "Report period"
 
@@ -147,15 +144,6 @@ msgstr "Use data for selected unit only"
 
 msgid "Get Chart"
 msgstr "Get Chart"
-
-msgid "Edit resource"
-msgstr "Edit resource"
-
-msgid "Save resource"
-msgstr "Save resource"
-
-msgid "Add resource"
-msgstr "Add resource"
 
 msgid "Do you want to use this file as an attachment?"
 msgstr "Do you want to use this file as an attachment?"
@@ -187,26 +175,17 @@ msgstr "File resources can not be edited, only created"
 msgid "CANCEL"
 msgstr "CANCEL"
 
-msgid "Edit standard report"
-msgstr "Edit standard report"
+msgid "Edit resource"
+msgstr "Edit resource"
 
-msgid "Create standard report"
-msgstr "Create standard report"
+msgid "Save resource"
+msgstr "Save resource"
 
-msgid "Cancel"
-msgstr "Cancel"
+msgid "Add resource"
+msgstr "Add resource"
 
-msgid "Generate report"
-msgstr "Generate report"
-
-msgid "Report parameters"
-msgstr "Report parameters"
-
-msgid "There are some errors you have to fix first!"
-msgstr "There are some errors you have to fix first!"
-
-msgid "Back to standard reports list"
-msgstr "Back to standard reports list"
+msgid "CONFIRM"
+msgstr "CONFIRM"
 
 msgid "Get current design"
 msgstr "Get current design"
@@ -235,6 +214,9 @@ msgstr "Design File*"
 msgid "Relative periods"
 msgstr "Relative periods"
 
+msgid "Report parameters"
+msgstr "Report parameters"
+
 msgid "Settings"
 msgstr "Settings"
 
@@ -243,6 +225,21 @@ msgstr "Cache Strategy*"
 
 msgid "Submit"
 msgstr "Submit"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Edit standard report"
+msgstr "Edit standard report"
+
+msgid "Create standard report"
+msgstr "Create standard report"
+
+msgid "Generate report"
+msgstr "Generate report"
+
+msgid "There are some errors you have to fix first!"
+msgstr "There are some errors you have to fix first!"
 
 msgid "[ None ]"
 msgstr "[ None ]"
@@ -271,20 +268,23 @@ msgstr "Cache until 6 AM tomorrow"
 msgid "Cache for two weeks"
 msgstr "Cache for two weeks"
 
+msgid "Back to standard reports list"
+msgstr "Back to standard reports list"
+
 msgid "An error occurred whole loading the data set options"
 msgstr "An error occurred whole loading the data set options"
 
 msgid "An error occurred while loading the data set dimensions"
 msgstr "An error occurred while loading the data set dimensions"
 
-msgid "An error occurred while loading the group sets!"
-msgstr "An error occurred while loading the group sets!"
-
 msgid "Could not load organisation units"
 msgstr "Could not load organisation units"
 
 msgid "An error occurred while loading the organisation units!"
 msgstr "An error occurred while loading the organisation units!"
+
+msgid "An error occurred while loading the group sets!"
+msgstr "An error occurred while loading the group sets!"
 
 msgid "Successfully loaded the {{ outputType }}"
 msgstr "Successfully loaded the {{ outputType }}"
