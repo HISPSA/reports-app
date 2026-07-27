@@ -6,6 +6,7 @@ import { DataSetDimensions } from '../../components/DataSetDimensions.jsx'
 import DataSets from '../../components/DatasetsDropdown.jsx'
 import { OrgUnitsTreeWithExtraOptions } from '../../components/OrgUnitsTreeWithExtraOptions.jsx'
 import PeriodPickerComponent from '../../components/PeriodPickerWithPeriodType.jsx'
+import NoOfSignatures from '../../components/NoOfSignaturesDropdown'
 
 const Form = (props) => (
     <div id="data-set-report-form">
@@ -30,6 +31,9 @@ const Form = (props) => (
                     value={props.selectedUnitOnly}
                     label={i18n.t('Use data for selected unit only')}
                 />
+                                <div id="no-of-signatures-selection">
+                    <NoOfSignatures onChange={props.onNoOfSignaturesChange} />
+                </div>
             </div>
             <div className="col-xs-12 col-md-6">
                 <button
@@ -50,6 +54,7 @@ Form.propTypes = {
     onDataSetChange: PropTypes.func.isRequired,
     onGetReportClick: PropTypes.func.isRequired,
     onSelectedUnitOnlyChange: PropTypes.func.isRequired,
+    onNoOfSignaturesChange: PropTypes.func.isRequired,
 }
 
 export default Form
