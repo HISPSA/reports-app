@@ -8,6 +8,7 @@ import AppRouter from './components/AppRouter.jsx'
 import { Loader } from './components/feedback/Loader.jsx'
 import { sectionOrder, sections } from './config/sections.config.js'
 import { loadDataSetOptions } from './redux/actions/dataSet.js'
+import { loadNoOfSignatures } from './redux/actions/dataSetNoOfSignatuesReport.js'
 import { loadOrganisationUnits } from './redux/actions/organisationUnits.js'
 import { loadPeriodTypes } from './redux/actions/reportPeriod.js'
 import {
@@ -28,7 +29,7 @@ const sidebarSections = sectionOrder.map((sectionKey) => {
     }
 })
 
-class App extends PureComponent {
+export class AppComponent extends PureComponent {
     getChildContext() {
         return { d2: this.props.d2 }
     }
@@ -37,6 +38,7 @@ class App extends PureComponent {
         this.props.loadOrganisationUnits()
         this.props.loadPeriodTypes()
         this.props.loadDataSetOptions()
+        this.props.loadNoOfSignatures()
     }
 
     render() {
@@ -64,16 +66,17 @@ class App extends PureComponent {
     }
 }
 
-App.propTypes = {
+AppComponent.propTypes = {
     currentSection: PropTypes.string.isRequired,
     d2: PropTypes.object.isRequired,
     loadDataSetOptions: PropTypes.func.isRequired,
+    loadNoOfSignatures: PropTypes.func.isRequired,
     loadOrganisationUnits: PropTypes.func.isRequired,
     loadPeriodTypes: PropTypes.func.isRequired,
     showSidebar: PropTypes.bool.isRequired,
 }
 
-App.childContextTypes = {
+AppComponent.childContextTypes = {
     d2: PropTypes.object.isRequired,
 }
 
@@ -86,4 +89,5 @@ export default connect(mapStateToProps, {
     loadOrganisationUnits,
     loadPeriodTypes,
     loadDataSetOptions,
-})(App)
+    loadNoOfSignatures,
+})(AppComponent)

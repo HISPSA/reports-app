@@ -24,7 +24,10 @@ describe('Actions - dataSetReport - Async thunks', () => {
             dataSet: { selected: {} },
             dataSetDimensions: {},
             dataSetReport: {},
-            organisationUnits: { selected: {} },
+            dataSetNoOfSignatuesReport: { selected: { id: 2 } },
+            organisationUnits: {
+                selected: { displayName: 'Clinic A' },
+            },
             reportPeriod: {},
         })
 
@@ -55,6 +58,19 @@ describe('Actions - dataSetReport - Async thunks', () => {
             store.dispatch(loadReportData()).then(() => {
                 expect(store.getActions()).toEqual(expectedActions)
             })
+        })
+
+        it('should include the selected number of signatures in the request', async () => {
+            getDataSetReport.mockImplementationOnce(() => Promise.resolve())
+
+            await store.dispatch(loadReportData())
+
+            expect(getDataSetReport).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    noOfSignatures: 2,
+                    organisationUnitName: 'Clinic A',
+                })
+            )
         })
 
         it('should dispatch an error action when loading the html report fails', () => {

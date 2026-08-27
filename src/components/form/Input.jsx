@@ -8,7 +8,6 @@ import { ErrorText } from './buildingBlocks/ErrorText.jsx'
 import { HelpText } from './buildingBlocks/HelpText.jsx'
 import { inputWrapper } from './styles.jsx'
 
-
 export const Input = (props) => (
     <React.Fragment>
         <FormControl className={inputWrapper.className}>

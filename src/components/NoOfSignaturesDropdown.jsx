@@ -1,15 +1,15 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { connect } from 'react-redux'
-import { DropDown } from '@dhis2/d2-ui-core'
 import i18n from '@dhis2/d2-i18n'
-import { selectNoOfSignatures } from '../redux/actions/dataSetNoOfSignatuesReport'
+import { DropDown } from '@dhis2/d2-ui-core'
+import PropTypes from 'prop-types'
+import React from 'react'
+import { connect } from 'react-redux'
+import { selectNoOfSignatures } from '../redux/actions/dataSetNoOfSignatuesReport.js'
 import { formLabel } from '../utils/styles/shared.jsx'
 
 const hintTextLoading = i18n.t('Loading options...')
 const hintTextDefault = i18n.t('Select Number Of Signature')
 
-export const NoOfSignaturesDropdown = props => (
+export const NoOfSignaturesDropdown = (props) => (
     <div>
         <span className={formLabel.className}>{props.label}</span>
         <DropDown
@@ -27,21 +27,19 @@ export const NoOfSignaturesDropdown = props => (
 )
 
 NoOfSignaturesDropdown.propTypes = {
-    selected: PropTypes.object.isRequired,
     loading: PropTypes.bool.isRequired,
     noOfSignatures: PropTypes.array.isRequired,
     selectNoOfSignatures: PropTypes.func.isRequired,
-    onChange: PropTypes.func,
-    label: PropTypes.string,
+    selected: PropTypes.object.isRequired,
     fullWidth: PropTypes.bool,
-    filter: PropTypes.func,
+    label: PropTypes.string,
+    onChange: PropTypes.func,
 }
 
 NoOfSignaturesDropdown.defaultProps = {
     onChange: null,
     label: i18n.t('Number of signatures'),
     fullWidth: true,
-    filter: null,
 }
 
 // const mapStateToProps = ({ loading, selected, noOfSignatures }) => ({
@@ -50,14 +48,14 @@ NoOfSignaturesDropdown.defaultProps = {
 //     noOfSignatures,
 // })
 
-const mapStateToProps = state => ({
+const mapStateToProps = (state) => ({
     loading: state.dataSetNoOfSignatuesReport.loading,
     noOfSignatures: state.dataSetNoOfSignatuesReport.noOfSignatures,
     selected: state.dataSetNoOfSignatuesReport.selected,
 })
 
-const mapDispatchToProps = dispatch => ({
-    selectNoOfSignatures: event =>
+const mapDispatchToProps = (dispatch) => ({
+    selectNoOfSignatures: (event) =>
         dispatch(selectNoOfSignatures(event.target.value)),
 })
 

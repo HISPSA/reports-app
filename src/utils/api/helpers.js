@@ -91,8 +91,27 @@ export const getDataSetReportFileUrls = (resourceUrl, options) => {
         ? `${baseQueryStr}&${filterQueryStr}`
         : baseQueryStr
 
-    return getFileUrls(resourceUrl, fullQueryStr, ['xls', 'pdf'])
+    return getFileUrls(resourceUrl, fullQueryStr, ['xls', 'pdf']).map(
+        (file) => ({
+            ...file,
+            noOfSignatures: options.noOfSignatures,
+        })
+    )
 }
+
+export const attachLegacyReportToPdf = (files, tables, options) =>
+    files.map((file) =>
+        file.extension === 'pdf' && Array.isArray(tables)
+            ? {
+                  ...file,
+                  legacyReport: {
+                      tables,
+                      organisationUnitName: options.organisationUnitName,
+                      period: options.period,
+                  },
+              }
+            : file
+    )
 
 /**
  * @param {Object} api

@@ -54,11 +54,11 @@ DataSetReport.propTypes = {
     reportComment: PropTypes.string.isRequired,
     reportContent: reportContent.isRequired,
     selectDataSet: PropTypes.func.isRequired,
+    selectNoOfSignatures: PropTypes.func.isRequired,
     selectedUnitOnly: PropTypes.bool.isRequired,
     setDataSetReportComment: PropTypes.func.isRequired,
     shareDataSetReportComment: PropTypes.func.isRequired,
     toggleSelectedUnitOnly: PropTypes.func.isRequired,
-    selectNoOfSignatures: PropTypes.func.isRequired,
 }
 
 const ConnectedDataSetReport = connectDataSetReport(DataSetReport)

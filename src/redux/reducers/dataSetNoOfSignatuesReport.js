@@ -1,4 +1,4 @@
-import { actionTypes } from '../actions/dataSetNoOfSignatuesReport'
+import { actionTypes } from '../actions/dataSetNoOfSignatuesReport.js'
 
 export const defaultSelected = { id: '', displayName: '' }
 export const defaultState = {

@@ -44,6 +44,7 @@ export const loadReportData = () => (dispatch, getState) => {
         dataSetDimensions: dataSetDimensions.selected,
         orgUnitGroupsOptions: organisationUnits.selectedOptions,
         orgUnit: organisationUnits.selected.id,
+        organisationUnitName: organisationUnits.selected.displayName,
         period: reportPeriod.selectedPeriod,
         selectedUnitOnly: dataSetReport.selectedUnitOnly,
         noOfSignatures: dataSetNoOfSignatuesReport.selected.id,

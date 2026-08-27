@@ -1,4 +1,5 @@
 import { connect } from 'react-redux'
+import { selectNoOfSignatures } from '../../redux/actions/dataSetNoOfSignatuesReport.js'
 import {
     loadReportData,
     selectDataSet,
@@ -9,11 +10,6 @@ import { setReportComment } from '../../redux/actions/reportData.js'
 import { getIsActionEnabled } from '../../redux/selectors/dataSetReport/getIsActionEnabled.js'
 import getTransformedTableData from '../../redux/selectors/dataSetReport/getTransformedTableData.js'
 import { isHtmlReport } from '../../utils/dataSetReport/isHtmlReport.js'
-
-import {
-    loadNoOfSignatures,
-    selectNoOfSignatures,
-} from '../../redux/actions/dataSetNoOfSignatuesReport'
 
 const mapStateToProps = (state) => ({
     isHtmlReport: isHtmlReport(state.reportData.content),
@@ -33,8 +29,7 @@ const mapDispatchToProps = (dispatch) => ({
     shareDataSetReportComment: (comment) =>
         dispatch(shareDataSetReportComment(comment)),
     setDataSetReportComment: (comment) => dispatch(setReportComment(comment)),
-    loadNoOfSignatures: () => dispatch(loadNoOfSignatures()),
-    selectNoOfSignatures: e => dispatch(selectNoOfSignatures(e.target.value)),
+    selectNoOfSignatures: (e) => dispatch(selectNoOfSignatures(e.target.value)),
 })
 
 export const connectDataSetReport = connect(mapStateToProps, mapDispatchToProps)

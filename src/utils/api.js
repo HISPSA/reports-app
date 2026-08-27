@@ -10,6 +10,7 @@ import {
     getFileUrls,
     postDataSetReportCommentUrl,
     getDataSetReportFileUrls,
+    attachLegacyReportToPdf,
 } from './api/helpers.js'
 import {
     getReportTablesResourceNameBySystemVersion,
@@ -143,12 +144,13 @@ export const getDataSetReport = (options) => {
         ? { headers: { Accept: 'text/html' } }
         : {}
     */
-    const requestOptions = {} 
+    const requestOptions = {}
     const fileUrls = getDataSetReportFileUrls(endPoint, options)
 
-    return api
-        .get(url, data, requestOptions)
-        .then((response) => ({ data: response, fileUrls }))
+    return api.get(url, data, requestOptions).then((response) => ({
+        data: response,
+        fileUrls: attachLegacyReportToPdf(fileUrls, response, options),
+    }))
 }
 
 /**
