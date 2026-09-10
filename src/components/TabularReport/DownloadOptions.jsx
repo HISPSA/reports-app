@@ -5,9 +5,9 @@ import { downloadPdfWithSignatures } from '../../utils/pdf/downloadPdfWithSignat
 import styles from './DownloadOptions.module.css'
 
 const prefix = i18n.t('Download as')
-const preparingPdfText = i18n.t('Preparing PDF...')
+const preparingPdfText = i18n.t('Preparing download...')
 const pdfErrorText = i18n.t(
-    'The PDF could not be prepared with signatures. Please try again.'
+    'The report download could not be prepared. Please try again.'
 )
 
 export const DownloadOption = ({ file }) => {
@@ -17,7 +17,7 @@ export const DownloadOption = ({ file }) => {
         file.extension === 'pdf' && file.noOfSignatures > 0
 
     const onClick = async (event) => {
-        if (!shouldAddSignatures) {
+        if (!shouldAddSignatures && !file.clientReport) {
             return
         }
 
@@ -31,11 +31,18 @@ export const DownloadOption = ({ file }) => {
         setHasError(false)
 
         try {
-            await downloadPdfWithSignatures(
-                file.url,
-                file.noOfSignatures,
-                file.legacyReport
-            )
+            if (file.extension === 'xls' && file.clientReport) {
+                const { downloadDdcSpreadsheet } = await import(
+                    '../../utils/dataSetReport/downloadDdcSpreadsheet.js'
+                )
+                await downloadDdcSpreadsheet(file.clientReport)
+            } else {
+                await downloadPdfWithSignatures(
+                    file.url,
+                    file.noOfSignatures,
+                    file.clientReport || file.legacyReport
+                )
+            }
         } catch (error) {
             setHasError(true)
         } finally {
@@ -48,7 +55,7 @@ export const DownloadOption = ({ file }) => {
             <a
                 aria-disabled={isPreparing}
                 className={styles.downloadButton}
-                href={file.url}
+                href={file.clientReport ? '#' : file.url}
                 download
                 onClick={onClick}
                 tabIndex="0"
@@ -70,6 +77,7 @@ DownloadOption.propTypes = {
     file: PropTypes.shape({
         extension: PropTypes.string.isRequired,
         url: PropTypes.string.isRequired,
+        clientReport: PropTypes.object,
         legacyReport: PropTypes.shape({
             tables: PropTypes.array.isRequired,
             organisationUnitName: PropTypes.string,

@@ -238,12 +238,148 @@ const normalizeTable = (table) => ({
     ),
 })
 
+// A daily DDC grid can have 31 value columns. Keep the legacy portrait
+// geometry unchanged for other datasets, and paginate these grids explicitly.
+const drawDdcTables = ({
+    pdfDocument,
+    tables,
+    subtitle,
+    regularFont,
+    boldFont,
+    italicFont,
+    generatedAt,
+}) => {
+    const width = 842
+    const height = 595
+    const maxValueColumns = 10
+    const contentWidth = width - PAGE_LEFT - PAGE_RIGHT
+
+    tables.forEach((table) => {
+        for (
+            let start = 1;
+            start < table.headers.length;
+            start += maxValueColumns
+        ) {
+            const end = Math.min(start + maxValueColumns, table.headers.length)
+            const headers = [
+                table.headers[0],
+                ...table.headers.slice(start, end),
+            ]
+            const widths = [
+                280,
+                ...Array(end - start).fill(
+                    (contentWidth - 280) / (end - start)
+                ),
+            ]
+            const headerLayout = getRowLayout(headers, widths, regularFont)
+            let page
+            let cursor
+            const newPage = () => {
+                page = pdfDocument.addPage([width, height])
+                cursor = height - 40
+                const title = `${table.title} (${headers[1]} - ${
+                    headers[headers.length - 1]
+                })`
+                ;[
+                    [title, boldFont, TITLE_FONT_SIZE],
+                    [subtitle, italicFont, TABLE_FONT_SIZE],
+                ].forEach(([text, font, size]) => {
+                    wrapText(text, font, size, contentWidth).forEach((line) => {
+                        drawCenteredText({
+                            page,
+                            text: line,
+                            font,
+                            size,
+                            x: PAGE_LEFT,
+                            y: cursor,
+                            width: contentWidth,
+                        })
+                        cursor -= size + 4
+                    })
+                    cursor -= 8
+                })
+                cursor -= headerLayout.height
+                if (cursor < MIN_CONTENT_Y + DEFAULT_ROW_HEIGHT) {
+                    throw new Error(
+                        'The DDC report headings are too large to fit on a PDF page.'
+                    )
+                }
+                drawRow({
+                    page,
+                    rowLayout: headerLayout,
+                    columnWidths: widths,
+                    y: cursor,
+                    font: regularFont,
+                    rgb,
+                    fill: rgb(1, 1, 1),
+                })
+                page.drawText(
+                    `Generated: ${formatGeneratedDate(generatedAt)}`,
+                    {
+                        x: PAGE_LEFT,
+                        y: FOOTER_Y,
+                        font: regularFont,
+                        size: FOOTER_FONT_SIZE,
+                    }
+                )
+            }
+            newPage()
+            table.rows.forEach((row, rowIndex) => {
+                const cells = [row[0], ...row.slice(start, end)]
+                const rowLayout = getRowLayout(cells, widths, regularFont)
+                if (cursor - rowLayout.height < MIN_CONTENT_Y) {
+                    newPage()
+                }
+                // Split an unusually long cell across pages instead of clipping it.
+                let lines = rowLayout.lines
+                while (lines.some((cell) => cell.length)) {
+                    const availableLines = Math.floor(
+                        (cursor - MIN_CONTENT_Y - CELL_VERTICAL_PADDING) /
+                            LINE_HEIGHT
+                    )
+                    if (availableLines < 1) {
+                        newPage()
+                        continue
+                    }
+                    const part = lines.map((cell) =>
+                        cell.slice(0, availableLines)
+                    )
+                    const partHeight = Math.max(
+                        DEFAULT_ROW_HEIGHT,
+                        Math.max(...part.map((cell) => cell.length)) *
+                            LINE_HEIGHT +
+                            CELL_VERTICAL_PADDING
+                    )
+                    cursor -= partHeight
+                    drawRow({
+                        page,
+                        rowLayout: { lines: part, height: partHeight },
+                        columnWidths: widths,
+                        y: cursor,
+                        font: regularFont,
+                        rgb,
+                        fill:
+                            rowIndex % 2 === 0
+                                ? rgb(0.9, 0.9, 0.9)
+                                : rgb(1, 1, 1),
+                    })
+                    lines = lines.map((cell) => cell.slice(availableLines))
+                    if (lines.some((cell) => cell.length)) {
+                        newPage()
+                    }
+                }
+            })
+        }
+    })
+}
+
 export const createLegacyDataSetReportPdf = async ({
     tables,
     organisationUnitName,
     period,
     signatureCount,
     fontBytes,
+    layout,
     generatedAt = new Date(),
 }) => {
     const pdfDocument = await PDFDocument.create()
@@ -255,6 +391,23 @@ export const createLegacyDataSetReportPdf = async ({
         .filter(Boolean)
         .join(' ')
     const normalizedTables = (tables || []).map(normalizeTable)
+    if (layout === 'ddc') {
+        drawDdcTables({
+            pdfDocument,
+            tables: normalizedTables,
+            subtitle,
+            regularFont,
+            boldFont,
+            italicFont,
+            generatedAt,
+        })
+        appendLegacySignaturePage({
+            pdfDocument,
+            font: regularFont,
+            requestedCount: normalizeSignatureCount(signatureCount),
+        })
+        return pdfDocument.save()
+    }
     let page
     let titleY
 

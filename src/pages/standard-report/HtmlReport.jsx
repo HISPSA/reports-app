@@ -5,7 +5,7 @@ import { getContextPath } from '../../utils/api.js'
 import styles from './HtmlReport.module.css'
 import { CSS_FILES, SCRIPT_FILES, PAGE_STYLES } from './HtmlReportAssets.js'
 
-const wrapHtmlInTemplate = (html) => `
+export const wrapHtmlInTemplate = (html) => `
     <!DOCTYPE html>
     <html lang="en">
         <head>

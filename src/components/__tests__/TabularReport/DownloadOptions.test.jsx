@@ -1,5 +1,6 @@
 import { shallow } from 'enzyme'
 import React from 'react'
+import { downloadDdcSpreadsheet } from '../../../utils/dataSetReport/downloadDdcSpreadsheet.js'
 import { downloadPdfWithSignatures } from '../../../utils/pdf/downloadPdfWithSignatures.js'
 import {
     DownloadOptions,
@@ -8,6 +9,10 @@ import {
 
 jest.mock('../../../utils/pdf/downloadPdfWithSignatures.js', () => ({
     downloadPdfWithSignatures: jest.fn(() => Promise.resolve()),
+}))
+
+jest.mock('../../../utils/dataSetReport/downloadDdcSpreadsheet.js', () => ({
+    downloadDdcSpreadsheet: jest.fn(() => Promise.resolve()),
 }))
 
 describe('<DownloadOptions />', () => {
@@ -30,6 +35,7 @@ describe('<DownloadOptions />', () => {
 describe('<DownloadOption />', () => {
     afterEach(() => {
         downloadPdfWithSignatures.mockClear()
+        downloadDdcSpreadsheet.mockClear()
     })
 
     it('opens PDF files in a new window', () => {
@@ -94,5 +100,66 @@ describe('<DownloadOption />', () => {
 
         expect(preventDefault).not.toHaveBeenCalled()
         expect(downloadPdfWithSignatures).not.toHaveBeenCalled()
+    })
+
+    it.each([0, 1, 2, 3])(
+        'generates DDC PDFs locally with %i signatures',
+        async (noOfSignatures) => {
+            const clientReport = { tables: [], layout: 'ddc' }
+            const file = {
+                extension: 'pdf',
+                url: '/api/dataSetReport.pdf',
+                noOfSignatures,
+                clientReport,
+            }
+            const wrapper = shallow(<DownloadOption file={file} />)
+            const preventDefault = jest.fn()
+            await wrapper.find('a').prop('onClick')({ preventDefault })
+            expect(preventDefault).toHaveBeenCalled()
+            expect(wrapper.find('a').prop('href')).toBe('#')
+            expect(downloadPdfWithSignatures).toHaveBeenCalledWith(
+                file.url,
+                noOfSignatures,
+                clientReport
+            )
+        }
+    )
+
+    it('generates DDC Excel files from the displayed grids', async () => {
+        const clientReport = { tables: [], layout: 'ddc' }
+        const wrapper = shallow(
+            <DownloadOption
+                file={{
+                    extension: 'xls',
+                    url: '/api/dataSetReport.xls',
+                    clientReport,
+                }}
+            />
+        )
+        const preventDefault = jest.fn()
+        await wrapper.find('a').prop('onClick')({ preventDefault })
+        expect(preventDefault).toHaveBeenCalled()
+        expect(downloadDdcSpreadsheet).toHaveBeenCalledWith(clientReport)
+        expect(downloadPdfWithSignatures).not.toHaveBeenCalled()
+    })
+
+    it('shows a download error instead of navigating to the broken server export', async () => {
+        downloadPdfWithSignatures.mockRejectedValueOnce(
+            new Error('PDF failure')
+        )
+        const wrapper = shallow(
+            <DownloadOption
+                file={{
+                    extension: 'pdf',
+                    url: '/api/dataSetReport.pdf',
+                    clientReport: { tables: [] },
+                }}
+            />
+        )
+        const preventDefault = jest.fn()
+        await wrapper.find('a').prop('onClick')({ preventDefault })
+        expect(wrapper.find('[role="alert"]')).toHaveLength(1)
+        expect(wrapper.find('a').prop('aria-disabled')).toBe(false)
+        expect(preventDefault).toHaveBeenCalled()
     })
 })

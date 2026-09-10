@@ -25,27 +25,29 @@ Row.propTypes = {
 const ReportTable = ({ content: { title, headers, rows } }) => (
     <>
         <h1>{title}</h1>
-        <table className={styles.table}>
-            <thead>
-                <tr className={styles.headerRow}>
-                    {headers.map((header, index) => (
-                        <th
-                            key={`h-${header}-${index}`}
-                            className={`${styles.headerCell} ${
-                                index !== 0 ? styles.centered : ''
-                            }`}
-                        >
-                            {header}
-                        </th>
+        <div className={styles.tableScroll}>
+            <table className={styles.table}>
+                <thead>
+                    <tr className={styles.headerRow}>
+                        {headers.map((header, index) => (
+                            <th
+                                key={`h-${header}-${index}`}
+                                className={`${styles.headerCell} ${
+                                    index !== 0 ? styles.centered : ''
+                                }`}
+                            >
+                                {header}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {rows.map((cells, index) => (
+                        <Row cells={cells} key={`r-${cells[0]}-${index}`} />
                     ))}
-                </tr>
-            </thead>
-            <tbody>
-                {rows.map((cells, index) => (
-                    <Row cells={cells} key={`r-${cells[0]}-${index}`} />
-                ))}
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
     </>
 )
 

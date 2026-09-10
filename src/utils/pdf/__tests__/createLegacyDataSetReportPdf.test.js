@@ -65,6 +65,97 @@ const getEmbeddedFontHeaders = (pdfDocument) => {
 }
 
 describe('createLegacyDataSetReportPdf', () => {
+    it.each([0, 1, 2, 3])(
+        'paginates DDC columns and adds exactly %i signature blocks',
+        async (signatureCount) => {
+            const headers = [
+                { column: 'Data element' },
+                ...Array.from({ length: 31 }, (_, i) => ({
+                    column: `Day ${i + 1}`,
+                })),
+            ]
+            const bytes = await createLegacyDataSetReportPdf({
+                tables: [
+                    {
+                        title: 'DDC',
+                        headers,
+                        rows: [['Visits', ...Array(31).fill(0)]],
+                    },
+                ],
+                layout: 'ddc',
+                organisationUnitName: 'Clinic',
+                period: '202607',
+                signatureCount,
+            })
+            const pdf = await PDFDocument.load(bytes)
+            expect(pdf.getPageCount()).toBe(4 + (signatureCount ? 1 : 0))
+            pdf.getPages().forEach((page) =>
+                expect(page.getSize()).toEqual({ width: 842, height: 595 })
+            )
+            const reportText = pdf
+                .getPages()
+                .slice(0, 4)
+                .map((page) => getPageContent(pdf, page))
+                .join('\n')
+            // Helvetica fallback encodes text as hex strings in PDF content streams.
+            expect(reportText).toContain(
+                Buffer.from('Day 31').toString('hex').toUpperCase()
+            )
+            expect(
+                reportText.match(
+                    new RegExp(
+                        Buffer.from('Visits').toString('hex').toUpperCase(),
+                        'g'
+                    )
+                )
+            ).toHaveLength(4)
+            if (signatureCount) {
+                const signatureText = getPageContent(pdf, pdf.getPages()[4])
+                expect(
+                    signatureText.match(
+                        new RegExp(
+                            Buffer.from('Signed of by')
+                                .toString('hex')
+                                .toUpperCase(),
+                            'g'
+                        )
+                    )
+                ).toHaveLength(signatureCount)
+            }
+        }
+    )
+
+    it('repeats DDC headers and keeps long tables above the page footer', async () => {
+        const bytes = await createLegacyDataSetReportPdf({
+            tables: [
+                {
+                    title: 'DDC',
+                    headers: [{ column: 'Data element' }, { column: 'Day 1' }],
+                    rows: Array.from({ length: 100 }, (_, i) => [
+                        `Element ${i}`,
+                        i,
+                    ]),
+                },
+            ],
+            layout: 'ddc',
+            period: '202607',
+            signatureCount: 0,
+        })
+        const pdf = await PDFDocument.load(bytes)
+        expect(pdf.getPageCount()).toBeGreaterThan(1)
+        pdf.getPages().forEach((page) => {
+            const content = getPageContent(pdf, page)
+            expect(content).toContain(
+                Buffer.from('Data element').toString('hex').toUpperCase()
+            )
+            const rowPositions = [
+                ...content.matchAll(/1 0 0 1 36 ([\d.-]+) cm/g),
+            ].map((match) => Number(match[1]))
+            expect(rowPositions.length).toBeGreaterThan(1)
+            expect(rowPositions.every((y) => y >= 60)).toBe(true)
+        })
+    })
+
     it('recreates the reference A4 table geometry and signature page', async () => {
         const resultBytes = await createLegacyDataSetReportPdf({
             tables,

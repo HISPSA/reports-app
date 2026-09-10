@@ -19,6 +19,7 @@ import {
     formatStandardReportResponseBySystemVersion,
     getStandardReportFieldsBySystemVersion,
 } from './backwardCompatability.js'
+import { getDdcReport, isDynamicDdcReport } from './dataSetReport/ddcReport.js'
 import { isCustomFormType } from './dataSetReport/isCustomFormType.js'
 import { isDevelopment } from './env/isDevelopment.js'
 
@@ -125,9 +126,8 @@ export const getOrganisationUnits = async () => {
  */
 export const getDataSetReport = (options) => {
     const endPoint = 'dataSetReport'
-    const url = isCustomFormType(options.dataSet.formType)
-        ? `${endPoint}/custom`
-        : endPoint
+    const isCustomForm = isCustomFormType(options.dataSet.formType)
+    const url = isCustomForm ? `${endPoint}/custom` : endPoint
     const data = {
         ds: options.dataSet.id,
         pe: options.period,
@@ -139,18 +139,33 @@ export const getDataSetReport = (options) => {
             options.orgUnitGroupsOptions
         ),
     }
-    /*
-    const requestOptions = isCustomFormType(options.dataSet.formType)
+    const requestOptions = isCustomForm
         ? { headers: { Accept: 'text/html' } }
         : {}
-    */
-    const requestOptions = {}
     const fileUrls = getDataSetReportFileUrls(endPoint, options)
 
-    return api.get(url, data, requestOptions).then((response) => ({
-        data: response,
-        fileUrls: attachLegacyReportToPdf(fileUrls, response, options),
-    }))
+    return api.get(url, data, requestOptions).then(async (response) => {
+        if (isCustomForm && isDynamicDdcReport(response)) {
+            const tables = await getDdcReport(api, options)
+            const report = {
+                tables,
+                organisationUnitName: options.organisationUnitName,
+                period: options.period,
+                layout: 'ddc',
+            }
+            return {
+                data: tables,
+                fileUrls: fileUrls.map((file) => ({
+                    ...file,
+                    clientReport: report,
+                })),
+            }
+        }
+        return {
+            data: response,
+            fileUrls: attachLegacyReportToPdf(fileUrls, response, options),
+        }
+    })
 }
 
 /**

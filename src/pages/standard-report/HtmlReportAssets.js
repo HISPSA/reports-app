@@ -25,7 +25,6 @@ export const SCRIPT_FILES = [
     '/dhis-web-commons/javascripts/lists.js',
     '/dhis-web-commons/javascripts/periodType.js',
     '/dhis-web-commons/javascripts/date.js',
-    '/dhis-web-commons/oust/oust.js',
 ]
 
 export const PAGE_STYLES = `

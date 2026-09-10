@@ -2,6 +2,11 @@
     border-collapse: collapse;
 }
 
+.tableScroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
 .headerRow {
     border-bottom: 2px solid #e0e0e0;
 }
